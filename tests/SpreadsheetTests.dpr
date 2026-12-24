@@ -63,6 +63,34 @@ begin
   end;
 end;
 
+{ In the locale C, the original wrote #0 as the separator of thousands. }
+procedure TestThousands(const FileName: string; Format: TsSpreadsheetFormat);
+var
+  Book: TsWorkbook;
+  Text: string;
+begin
+  Book := TsWorkbook.Create;
+  try
+    Book.AddWorksheet('S').WriteNumber(0, 0, 1234567.5, nfFixedTh, 2);
+    Book.WriteToFile(FileName, Format, True);
+  finally
+    Book.Free;
+  end;
+  Book := TsWorkbook.Create;
+  try
+    try
+      Book.ReadFromFile(FileName, Format);
+      Text := Book.GetFirstWorksheet.ReadAsText(0, 0);
+    except
+      on E: Exception do
+        Text := E.Message;
+    end;
+    Check('thousands in ' + ExtractFileExt(FileName) + ': ' + Text, Text = '1,234,567.50');
+  finally
+    Book.Free;
+  end;
+end;
+
 { The rows of a sheet as a dataset, and a dataset as a sheet }
 procedure TestDataset(const FileName, ExportName: string);
 var
@@ -148,6 +176,8 @@ begin
     TestFormat('xlsx', Dir + '매출.xlsx', sfOOXML);
     TestFormat('xls', Dir + '매출.xls', sfExcel8);
     TestFormat('ods', Dir + '매출.ods', sfOpenDocument);
+    TestThousands(Dir + 'thousands.xlsx', sfOOXML);
+    TestThousands(Dir + 'thousands.ods', sfOpenDocument);
     TestDataset(Dir + '고객.xlsx', Dir + '내보내기.xlsx');
     TestCrypto;
   finally
