@@ -1,0 +1,17 @@
+{
+  "name": "saaksin/fpspreadsheet",
+  "license": "Modified LGPL-2",
+  "compiler": "3.2.4",
+  "units": [
+    "source",
+    "source/common",
+    "source/dataset",
+    "source/export",
+    "source/crypto",
+    "source/crypto/3rdParty/aes",
+    "source/crypto/3rdParty/fcl-hash"
+  ],
+  "dependencies": {
+    "saaksin/lazutils": "4.8.0"
+  }
+}
