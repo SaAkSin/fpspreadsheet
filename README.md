@@ -3,7 +3,7 @@
 
 Excel이나 LibreOffice를 설치하지 않아도 됩니다. 화면이 없는 프로그램과 리눅스 서버에서도 쓸 수 있습니다.
 
-소스는 [Lazarus-CCR](https://sourceforge.net/projects/lazarus-ccr/files/FPSpreadsheet/)의 FPSpreadsheet 2.0.0에서 가져왔고, 고친 곳은 없습니다. 원본 프로젝트가 만든 공식 패키지는 아닙니다. 자세한 사용법은 [FPSpreadsheet 위키](https://wiki.lazarus.freepascal.org/FPSpreadsheet)에 있습니다.
+소스는 [Lazarus-CCR](https://sourceforge.net/projects/lazarus-ccr/files/FPSpreadsheet/)의 FPSpreadsheet 2.0.0에서 가져왔고, 바꾼 것은 [원본과 다른 점](#원본과-다른-점)에 있습니다. 원본 프로젝트가 만든 공식 패키지는 아닙니다. 자세한 사용법은 [FPSpreadsheet 위키](https://wiki.lazarus.freepascal.org/FPSpreadsheet)에 있습니다.
 
 ## 설치
 
@@ -58,7 +58,11 @@ end;
 
 ## 원본과 다른 점
 
-다음 유닛을 뺐습니다. 남긴 소스는 원본 그대로입니다.
+소스에서 고친 것은 `source/fps.inc`의 설정 한 줄입니다. 리눅스에서도 macOS처럼 `clocale` 유닛을 쓰지 않게 했습니다. 원본은 천 단위 쉼표 같은 표시를 서버의 지역 설정에서 가져오는데, 서비스가 흔히 쓰는 `C`에는 천 단위 쉼표가 없어서 그런 셀이 있는 `.ods` 파일을 다시 열 수 없었습니다. 이제 표시는 프로그램의 `DefaultFormatSettings`를 따릅니다.
+
+리눅스에서는 이 때문에 `nfShortDate`의 기본 표시도 `02/05/12`에서 `5-2-12`로 바뀝니다. 날짜는 `WriteDateTime(0, 0, D, nfCustom, 'yyyy-mm-dd')`처럼 형식을 적는 것이 안전합니다. 예전처럼 서버의 지역 설정을 쓰려면 프로그램의 `uses`에서 FPSpreadsheet의 유닛보다 앞에 `clocale`을 적습니다.
+
+다음 유닛은 뺐습니다.
 
 - 화면 컴포넌트(`visual`, `design`)와 `fpsExportReg`: Lazarus의 화면 라이브러리(LCL)가 있어야 합니다. `TsWorksheetGrid`와 `TsWorksheetChartSource` 등은 이 패키지에 없습니다.
 - `fpsChartStyles`: 원본의 어느 패키지에도 들어 있지 않고 컴파일되지 않습니다.

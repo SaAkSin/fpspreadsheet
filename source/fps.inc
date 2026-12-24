@@ -7,7 +7,7 @@
   locale-dependent number and date/time formats. However, this adds a dependence
   on the C library to the package.
   If this is not wanted, define FPS_DONT_USE_CLOCALE. }
-{.$DEFINE FPS_DONT_USE_CLOCALE}
+{$DEFINE FPS_DONT_USE_CLOCALE} // Changed for Arti Studio on 2026-12-24: the locale C broke files
 
 { In older versions of fpspreadsheet, the formatting fields had belonged to the
   cell record. This has been given up to reduce memory consumption.

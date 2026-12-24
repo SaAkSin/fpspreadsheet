@@ -29,6 +29,22 @@ if grep -rlE 'GNU General Public License' "$FROM"; then
   exit 1
 fi
 
+# On Linux, FPSpreadsheet would take the separators from the locale. In the locale C, which
+# services have, there is no separator for thousands, and #0 ends up in the files.
+SETTING='{.$DEFINE FPS_DONT_USE_CLOCALE}'
+if [ "$(grep -cF "$SETTING" "$FROM/fps.inc")" != 1 ]; then
+  echo "fps.inc no longer has $SETTING. Look at this change again." >&2
+  exit 1
+fi
+CR=$(printf '\r')
+sed "s|^{\.\(\$DEFINE FPS_DONT_USE_CLOCALE}\)$CR*\$|{\1 // Changed for Arti Studio on $(date +%Y-%m-%d): the locale C broke files|" \
+  "$FROM/fps.inc" > "$WORK/fps.inc"
+if cmp -s "$WORK/fps.inc" "$FROM/fps.inc"; then
+  echo "fps.inc could not be changed." >&2
+  exit 1
+fi
+mv "$WORK/fps.inc" "$FROM/fps.inc"
+
 rm -rf source resource
 cp -R "$FROM" source
 # The unit fpsDataset links the icon of its component.
